@@ -1,42 +1,231 @@
+/* === 🚀 RESET GENERAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === 🌌 FONDO PRINCIPAL CON ANIMACIÓN === */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e1e2f, #3b0a45);
+  background-size: 400% 400%;
+  animation: backgroundShift 16s ease infinite;
+  color: #f9fafb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ✨ Animación del fondo con desplazamiento suave */
+@keyframes backgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === 💫 GLOW DECORATIVO ANIMADO === */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 25% 25%, rgba(147, 51, 234, 0.15), transparent 70%),
+              radial-gradient(circle at 75% 75%, rgba(236, 72, 153, 0.15), transparent 70%);
+  z-index: 0;
+  animation: floatingGlow 18s infinite alternate ease-in-out;
+}
+
+@keyframes floatingGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-3%, 3%) scale(1.1); }
+}
+
+/* === 🧩 CONTENEDOR PRINCIPAL === */
 #root {
+  width: 100%;
   max-width: 1280px;
-  margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  z-index: 2;
+  position: relative;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
+/* === 🛒 TARJETAS DE PRODUCTO === */
 .card {
-  padding: 2em;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+  margin: 1rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  transform: perspective(600px) translateZ(0);
 }
 
-.read-the-docs {
-  color: #888;
+/* 💥 Hover con efecto de profundidad */
+.card:hover {
+  transform: perspective(600px) translateY(-10px) rotateX(3deg);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.45);
+}
+
+/* 🌆 Imagen del producto */
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1) contrast(1.05);
+}
+
+/* 🏷️ Título */
+.card h3 {
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+/* 🛠️ Descripción */
+.card p {
+  color: #d1d5db;
+  font-size: 1rem;
+  margin-top: 0.4rem;
+}
+
+/* 💰 Precio */
+.card .price {
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #facc15;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
+}
+
+/* === ⚡ BOTONES === */
+button {
+  background: linear-gradient(90deg, #6d28d9, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.35s ease;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 💡 Efecto de iluminación al pasar el mouse */
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-20deg);
+  transition: 0.75s;
+}
+
+button:hover::before {
+  left: 130%;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.07);
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+}
+
+/* === 🧭 HEADER === */
+header {
+  background: rgba(30, 27, 75, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  width: 100%;
+  padding: 1.2rem 0;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #c7d2fe;
+  text-shadow: 0 0 8px rgba(79, 70, 229, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* === 🛠️ NAVBAR INTERACTIVO (si lo usas) === */
+nav a {
+  margin: 0 1rem;
+  color: #a5b4fc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.3s;
+}
+
+nav a:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* === 🏁 FOOTER === */
+footer {
+  margin-top: auto;
+  width: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(17, 24, 39, 0.95);
+  color: #d1d5db;
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 5;
+}
+
+/* === 🔥 ANIMACIÓN DE ENTRADA SUAVE === */
+.card,
+button,
+.logo {
+  animation: fadeInUp 1s ease both;
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* === 🪩 EFECTO EXTRA DE BRILLO SUAVE EN LAS TARJETAS === */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.card:hover::after {
+  opacity: 1;
 }

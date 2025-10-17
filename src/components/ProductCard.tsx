@@ -1,29 +1,20 @@
 import React from "react";
-import type { Product } from "../types/product";
+import { Link } from "react-router-dom";
 
-const ProductCard: React.FC<{ product: Product; onAddToCart?: (p: Product)=>void }> = ({ product, onAddToCart }) => {
+interface P { id: string; title: string; price: number; image: string; category?: string; }
+
+export default function ProductCard({ product, onAdd }: { product: P; onAdd?: (p: any) => void }) {
   return (
-    <article className="border rounded-2xl p-4 shadow-sm hover:shadow-md transition">
-      <div className="h-40 flex items-center justify-center bg-gray-50 rounded-md overflow-hidden">
-        {product.image ? (
-          <img src={product.image} alt={product.title} className="object-contain h-full" />
-        ) : (
-          <div className="text-gray-400">Sin imagen</div>
-        )}
+    <div className="product-card">
+      <Link to={`/product/${product.id}`}>
+        <img src={product.image} alt={product.title} className="product-image" />
+      </Link>
+      <h3 className="mt-3 text-lg font-semibold text-white">{product.title}</h3>
+      <p className="text-sm text-indigo-200">{product.category}</p>
+      <div className="flex items-center justify-between mt-3">
+        <div className="price text-yellow-300 font-bold">${product.price}</div>
+        <button onClick={() => onAdd && onAdd(product)} className="btn-primary">Añadir</button>
       </div>
-      <h3 className="mt-3 text-lg font-semibold">{product.title}</h3>
-      <p className="text-sm text-gray-500">{product.brand}</p>
-      <div className="mt-2 flex items-center justify-between">
-        <span className="text-lg font-bold">${product.price}</span>
-        <button
-          onClick={() => onAddToCart?.(product)}
-          className="bg-indigo-600 text-white px-3 py-1 rounded-md text-sm shadow-sm hover:bg-indigo-700"
-        >
-          Añadir
-        </button>
-      </div>
-    </article>
+    </div>
   );
-};
-
-export default ProductCard;
+}

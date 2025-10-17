@@ -1,25 +1,43 @@
-import type { Product } from "../types/product";
-
-export const products: Product[] = [
+export interface Product {
+  id: string;
+  title: string;
+  price: number;
+  category: string;
+  image: string;
+}
+export const products = [
+  // 🏍️ MOTOS
   {
     id: "moto-001",
     title: "Yamaha R1 2020",
     price: 18500,
-    brand: "Yamaha",
-    category: "moto",
-    image: "/assets/r1.jpg",
-    description: "Deportiva, 1000cc.",
-    stock: 2,
+    category: "motos",
+    image: yamahaR1,
   },
+
+  // 🪖 CASCOS
   {
     id: "casco-001",
-    title: "Casco Integral",
+    title: "Casco Integral Bell",
     price: 120,
-    brand: "Bell",
-    category: "accesorio",
-    image: "/assets/casco.jpg",
-    description: "Casco homologado, talla M.",
-    stock: 10,
+    category: "cascos",
+    image: cascoBell,
   },
-  // agrega más...
+
+  // ⚙️ PIEZAS
+  {
+    id: "pieza-001",
+    title: "Llanta deportiva",
+    price: 250,
+    category: "piezas",
+    image: piezaLlanta,
+  },
+ 
+  {
+    id: "pieza-003",
+    title: "Pastillas de freno",
+    price: 80,
+    category: "piezas",
+    image: piezaFreno,
+  },
 ];

@@ -2,8 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Puedes añadir tus estilos globales aquí */
-body {
-  @apply bg-gray-50 text-gray-900;
-  font-family: system-ui, sans-serif;
+/* Global tweaks */
+:root {
+  --moto-purple: #6d28d9;
+  --moto-indigo: #2563eb;
+  --moto-gold: #facc15;
 }
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* small helpers */
+.container {
+  max-width: 1280px;
+}
+
+/* Fancy cards styling for product cards */
+.product-card {
+  @apply bg-white/10 border border-white/20 rounded-2xl p-4 shadow-lg backdrop-blur-sm transition-all;
+}
+.product-card:hover {
+  @apply -translate-y-2 shadow-2xl bg-white/20;
+}
+.product-image {
+  @apply w-full h-48 object-cover rounded-xl;
+}
+
+/* Inputs / selects */
+input[type="text"],
+select {
+  @apply bg-white/90 text-gray-900 placeholder-gray-500 border border-indigo-300 rounded-xl px-4 py-2 shadow-md transition focus:outline-none focus:ring-4 focus:ring-indigo-400 focus:border-indigo-500;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center gap-2 bg-gradient-to-r from-motoPurple to-motoIndigo text-white px-4 py-2 rounded-lg font-semibold transition transform hover:scale-105;
+}
+
+/* Decorative background glow (behind content) */
+.background-animation {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 20% 30%, rgba(109,40,217,0.12), transparent 20%),
+              radial-gradient(circle at 80% 70%, rgba(37,99,235,0.10), transparent 20%);
+  z-index: 0;
+  filter: blur(40px);
+}
+
