@@ -11,7 +11,7 @@ export default function ProductPage({ addToCart }: any) {
   return (
     <div className="max-w-4xl mx-auto bg-white/5 p-6 rounded-2xl">
       <div className="md:flex gap-6">
-        <img src={product.image} alt={product.title} className="w-full md:w-1/2 rounded-xl object-cover" />
+        <img src={product.image} alt={product.name} className="w-full md:w-1/2 rounded-xl object-cover" />
         <div className="mt-4 md:mt-0 md:flex-1">
           <h1 className="text-2xl font-bold">{product.title}</h1>
           <p className="text-indigo-200 mt-2">{product.category}</p>

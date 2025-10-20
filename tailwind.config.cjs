@@ -1,14 +1,19 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
   theme: {
     extend: {
       colors: {
-        motoPurple: "#6d28d9",
-        motoIndigo: "#2563eb",
-        motoGold: "#facc15"
-      }
-    }
+        motoPurple: "#6C63FF",
+        motoIndigo: "#3F3D56",
+        motoGray: "#F3F4F6",
+      },
+    },
   },
-  plugins: []
-};
+  plugins: [],
+}
+
+

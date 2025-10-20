@@ -1,17 +1,16 @@
 import React from "react";
 import ProductCard from "./ProductCard";
-import { Product } from "../data/products";
+import { products } from "../data/products";
 
-export default function ProductList({ products, onAdd }: { products: Product[]; onAdd?: (p:any)=>void }) {
-  if (products.length === 0) {
-    return <div className="text-center py-16 text-gray-300">No se encontraron productos.</div>;
-  }
-
+const ProductList = () => {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-      {products.map(p => (
-        <ProductCard key={p.id} product={p} onAdd={onAdd} />
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+      {products.map((p, i) => (
+        <ProductCard key={i} name={p.name} price={p.price} image={p.image} />
       ))}
     </div>
   );
-}
+};
+
+export default ProductList;
+

@@ -1,7 +1,7 @@
 import yamahaR1 from "../assets/motos/descarga1.jpeg";
 import cascoBell from "../assets/cascos/descarga9.jpeg";
 import piezaLlanta from "../assets/piezas/llanta.jpeg";
-import piezaFreno from "../assets/piezas/freno.jpeg";
+
 
 export interface Product {
   id: string;
@@ -49,14 +49,5 @@ export const products: Product[] = [
     stock: 20,
     rating: 4.6
   },
-  {
-    id: "pieza-002",
-    title: "Pastillas de freno",
-    description: "Pastillas Brembo Racing para frenada potente.",
-    price: 80,
-    category: "piezas",
-    image: piezaFreno,
-    stock: 30,
-    rating: 4.9
-  }
+
 ];
